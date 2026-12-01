@@ -1,6 +1,13 @@
 package hamabenhama.spring.Controller;
 
 import hamabenhama.spring.config.JwtService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.ExampleObject;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -12,6 +19,7 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/auth")
+@Tag(name = "Authentication", description = "Login and JWT token issuance")
 public class AuthController {
 
     private final AuthenticationManager authenticationManager;
@@ -25,6 +33,14 @@ public class AuthController {
     }
 
     @PostMapping("/login")
+    @SecurityRequirements
+    @Operation(summary = "Log in and obtain a JWT",
+            requestBody = @io.swagger.v3.oas.annotations.parameters.RequestBody(
+                    content = @Content(mediaType = "application/json",
+                            examples = @ExampleObject(value = "{\"username\":\"admin\",\"password\":\"password\"}"))))
+    @ApiResponse(responseCode = "200", description = "JWT token",
+            content = @Content(mediaType = "application/json",
+                    schema = @Schema(example = "{\"token\":\"<JWT>\"}")))
     public ResponseEntity<Map<String, String>> login(@RequestBody Map<String, String> request) {
         // 1. Verify username and password
         authenticationManager.authenticate(

@@ -1,0 +1,13 @@
+$kind: http-request
+name: List by level
+description: ""
+url: http://localhost:8080/api/students/level/L1
+method: GET
+body:
+  type: json
+  content: ""
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_16nr}}"
+order: 5377

@@ -1,0 +1,18 @@
+$kind: http-request
+description: ""
+url: http://localhost:8080/api/students/1
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \  \"name\": \"Ahmed\",\r
+
+    \  \"level\": \"L2\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0jfb}}"
+order: 6000

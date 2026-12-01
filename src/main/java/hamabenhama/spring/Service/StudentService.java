@@ -2,6 +2,7 @@ package hamabenhama.spring.Service;
 
 import hamabenhama.spring.Entity.StudentEntity;
 import hamabenhama.spring.Repository.StudentRepo;
+import hamabenhama.spring.exception.NotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -21,7 +22,7 @@ public class StudentService {
 
     public StudentEntity getStudentById(Long id) {
         return studentRepo.findById(id)
-                .orElseThrow(() -> new RuntimeException("Student not found with id: " + id));
+                .orElseThrow(() -> new NotFoundException("Student not found with id: " + id));
     }
 
     public StudentEntity createStudent(StudentEntity student) {
@@ -37,7 +38,7 @@ public class StudentService {
 
     public void deleteStudent(Long id) {
         if (!studentRepo.existsById(id)) {
-            throw new RuntimeException("Student not found with id: " + id);
+            throw new NotFoundException("Student not found with id: " + id);
         }
         studentRepo.deleteById(id);
     }
